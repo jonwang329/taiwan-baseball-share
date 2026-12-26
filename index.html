@@ -19,6 +19,23 @@ h1{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:2px 0 4px;line-he
 .updated{color:var(--dim);font-size:13px;margin:0}
 .snapshot{margin-top:14px;background:#2a1d12;border:1px solid #6b4423;color:#ffd9b0;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.6}
 .snapshot b{color:#fff}
+.news{margin-top:16px;background:linear-gradient(180deg,#123528,#0d2921);border:1px solid #2a5a47;border-radius:18px;padding:16px}
+.newshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.newshead h2{margin:0;font-size:22px}
+.newshead .asof{color:var(--dim);font-size:12px;font-weight:600}
+.newssub{color:var(--dim);font-size:13px;line-height:1.55;margin:6px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--dim);min-height:36px;background:rgba(0,0,0,.25)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.newslist{margin-top:6px}
+.newsitem{display:block;padding:13px 2px;border-top:1px solid rgba(255,255,255,.08);color:var(--text)}
+.newsitem:first-child{border-top:0}
+.newsmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim);font-weight:700}
+.region{border-radius:999px;padding:2px 9px;font-size:11px;color:#06120e;background:var(--glow)}
+.region.us{background:#7cc4ff}.region.jp{background:#ffb3c2}.region.kr{background:#ffd166}.region.tw{background:var(--glow)}
+.newsitem .nt{display:block;font-size:16px;font-weight:800;line-height:1.45;margin-top:5px;color:var(--text);padding:0}
+.newsitem .nd{display:block;font-size:13px;color:var(--dim);line-height:1.6;margin-top:3px;font-weight:400}
+.newsitem .go{color:var(--accent);font-size:12px;font-weight:800}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 8px;text-align:center}
 .stat .v{font-size:32px;font-weight:900;line-height:1}
@@ -276,13 +293,39 @@ function asiaCard(p){
 function pinFirst(list,keyOf){
   return list.slice().sort(function(a,b){return (favs[keyOf(b)]?1:0)-(favs[keyOf(a)]?1:0)});
 }
+
+var NEWS=[
+ {date:"12/25",region:"tw",regionLabel:"🇹🇼 台灣",source:"TSNA",players:"宋家豪",title:"日職外援簽約進度到尾聲　34歲宋家豪仍在自由市場",desc:"11月未獲東北樂天續約，結束11年樂天生涯；到耶誕假期仍未傳出新約，本季一軍18場、防禦率3.07，盼續留日職。",url:"https://tsna.com/article/207498"},
+ {date:"12/24",region:"tw",regionLabel:"🇹🇼 台灣",source:"中央社 CNA",players:"李灝宇・鄧愷威・鄭宗哲",title:"李灝宇、鄧愷威、鄭宗哲談旅美初心　簽約金非唯一考量",desc:"三位今年登上大聯盟的台將接受日媒專訪：李灝宇想站穩大聯盟10年，鄧愷威想離開舒適圈挑戰自己，鄭宗哲說不管多少錢都要去美國打球。",url:"https://www.cna.com.tw/news/aspt/202612240111.aspx"},
+ {date:"12/24",region:"jp",regionLabel:"🇯🇵 日本",source:"THE ANSWER（日媒原文）",players:"李灝宇・鄧愷威・鄭宗哲",title:"台湾野球界の逸材はなぜ10代でアメリカ挑戦？",desc:"日本專欄作家谷口輝世子專訪三位台灣大聯盟球員，探討台灣好手十幾歲就赴美挑戰的決斷理由。點開為日文原文。",url:"https://the-ans.jp/course/living-abroad/768062/"},
+ {date:"12/23",region:"tw",regionLabel:"🇹🇼 台灣",source:"ETtoday運動雲",players:"李灝宇",title:"菜鳥年破7紀錄奪特別獎！李灝宇缺席仍喊讓世界看見台灣",desc:"運動精英獎特別獎得主。李灝宇大聯盟菜鳥年114場、10轟、OPS .746，刷新7項台灣選手單季紀錄。",url:"https://sports.ettoday.net/news/3293607"},
+ {date:"12/21",region:"us",regionLabel:"🇺🇸 美國",source:"Sports Illustrated",players:"羅于晏（新簽約）",title:"Astros Make Two Pitching Additions on Final Day of International Signing Period",desc:"美媒報導太空人以25萬美元簽下19歲台灣右投羅于晏，最快球速93英里；他是太空人隊史第4位簽下的台灣球員，與鄧愷威同隊。",url:"https://www.si.com/mlb/astros/onsi/astros-make-two-pitching-additions-final-day-international-signing-period"},
+ {date:"12/19",region:"jp",regionLabel:"🇯🇵 日本",source:"日刊スポーツ",players:"孫易磊",title:"日本ハム契約更改まとめ　増額率トップは孫易磊",desc:"日刊體育盤點火腿談薪：孫易磊推估年薪600萬→2,000萬日圓、漲幅233%居全隊第一；本季22場、防禦率2.64並拿下日職首勝。",url:"https://www.nikkansports.com/baseball/news/202612180001691.html"},
+ {date:"12/14",region:"kr",regionLabel:"🇰🇷 韓國",source:"朝鮮日報／OSEN",players:"王彥程",title:"왕옌청, 한화 다년계약 고사→1년 재계약 인터뷰",desc:"韓媒專訪王彥程：婉拒韓華多年度合約、選1年總額30萬美元續約（身價3倍）；本季11勝6敗、防禦率3.97，是亞洲外援首位10勝投手，明年想投完整季。",url:"https://www.chosun.com/sports/baseball/2026/12/14/MM3DKMZVMYYDCMJXMZTDAYLCGM/"},
+ {date:"12/11",region:"us",regionLabel:"🇺🇸 美國",source:"Heavy（美媒）",players:"曾峻岳",title:"New York Mets Announce Signing of 25-Year-Old Taiwanese Player Jyun-Yue Tseng",desc:"大都會正式宣布以小聯盟合約簽下曾峻岳並分派高階1A布魯克林；他是中職首位透過入札制度旅美的球員，簽約金據報10萬美元。",url:"https://heavy.com/sports/mlb/new-york-mets/announce-signing-25-year-old-taiwanese-player-jyun-yue-tseng-mlb-lockout/"},
+ {date:"12/10",region:"tw",regionLabel:"🇹🇼 台灣",source:"NOWnews今日新聞",players:"林昱珉・潘文輝・林振瑋・Jonathon Long",title:"林昱珉、潘文輝續留母隊！小聯盟規則五選秀落幕 4台將未被挑走",desc:"小聯盟規則五選秀4位台灣球員都未被挑走，新賽季續留原隊；林昱珉續留響尾蛇體系，拚春訓擠進40人名單。",url:"https://www.nownews.com/news/6899722"}
+];
+var newsFilter="all";
+function setNewsFilter(k){newsFilter=k;render()}
+function newsSection(){
+  var regions=[["all","全部"],["tw","🇹🇼 台灣"],["us","🇺🇸 美國"],["jp","🇯🇵 日本"],["kr","🇰🇷 韓國"]];
+  var list=NEWS.filter(function(n){return newsFilter==="all"||n.region===newsFilter});
+  return '<section class="news" aria-label="最新新聞"><div class="newshead"><h2>📰 最新新聞</h2><span class="asof">更新至 2026年12月26日</span></div>'
+    +'<p class="newssub">台灣、美國、日本、韓國媒體只要有登旅外台將，就收進來放最上面。點標題看原文。</p>'
+    +'<div class="chips">'+regions.map(function(r){var c=r[0]==="all"?NEWS.length:NEWS.filter(function(n){return n.region===r[0]}).length;return '<button type="button" class="chip'+(newsFilter===r[0]?" on":"")+'" aria-pressed="'+(newsFilter===r[0])+'" onclick="setNewsFilter(\''+r[0]+'\')">'+r[1]+' '+c+'</button>'}).join("")+'</div>'
+    +'<div class="newslist">'+list.map(function(n){
+      return '<a class="newsitem" href="'+esc(n.url)+'" target="_blank" rel="noreferrer"><span class="newsmeta"><span class="region '+n.region+'">'+esc(n.regionLabel)+'</span><span class="num">'+esc(n.date)+'</span><span>'+esc(n.source)+'</span><span>'+esc(n.players)+'</span></span><span class="nt">'+esc(n.title)+' <span class="go">↗</span></span><span class="nd">'+esc(n.desc)+'</span></a>';
+    }).join("")+'</div></section>';
+}
+
 function render(){
   var total=DATA.us.length+DATA.japan.length+DATA.korea.length;
   var titles={today:"今日台灣球員",us:"旅美球員",japan:"旅日球員",korea:"旅韓球員"};
   var html='<p class="date">12月26日星期六</p><h1>'+titles[tab]+'</h1>'
-    +'<p class="updated">資料更新於 2026年12月26日 清晨7:09</p>'
-    +'<div class="snapshot"><b>分享版快照</b>：這是 2026 年 12 月 26 日的成績快照，先給朋友看畫面與內容。正式版開賽季後每天早晚自動更新，屆時換上正式版連結即可。</div>';
+    +'<p class="updated">新聞與資料更新於 2026年12月26日</p>';
   if(tab==="today"){
+    html+=newsSection()
+    +'<div class="snapshot"><b>分享版快照</b>：這是 2026 年 12 月 26 日的成績與新聞快照，先給朋友看畫面與內容。有新報導或開季後，再換上最新版連結即可。</div>';
     var sorted=DATA.us.filter(function(p){return p.recentGames[0]}).sort(function(a,b){return b.recentGames[0].date.localeCompare(a.recentGames[0].date)});
     var hl=sorted.filter(function(p){return p.recentGames[0].highlight});
     var focus=(hl.length>=3?hl:sorted).slice(0,6);
@@ -322,7 +365,7 @@ function render(){
     }
     html+=list.length?'<div class="grid">'+cards+'</div>':'<p class="empty">沒有符合「'+esc(query)+'」的球員。</p>';
   }
-  html+='<footer>資料來源：MLB Stats API（MLB / MiLB 官方）、Baseball Savant（Statcast 進階數據）、FanGraphs（wRC+、FIP 等進階指標）、NPB 日本野球機構官方成績頁、KBO 韓國棒球委員會官方頁，皆為公開免費來源。進階數據只有大聯盟出賽紀錄的球員才有。旅美名單依出生地自動偵測，新簽約台灣球員會自動加入。</footer>';
+  html+='<footer>資料來源：MLB Stats API（MLB / MiLB 官方）、Baseball Savant（Statcast 進階數據）、FanGraphs（wRC+、FIP 等進階指標）、NPB 日本野球機構官方成績頁、KBO 韓國棒球委員會官方頁，皆為公開免費來源。進階數據只有大聯盟出賽紀錄的球員才有。旅美名單依出生地自動偵測，新簽約台灣球員會自動加入。最新新聞彙整台灣（中央社、ETtoday、TSNA、NOWnews）、美國（Sports Illustrated、Heavy）、日本（日刊スポーツ、THE ANSWER）、韓國（朝鮮日報／OSEN）等媒體報導，標題與連結連回原文，出處與日期標示於每則新聞。</footer>';
   document.getElementById("app").innerHTML=html;
   var counts={today:total,us:DATA.us.length,japan:DATA.japan.length,korea:DATA.korea.length};
   document.getElementById("nav").innerHTML=TABS.map(function(t){
